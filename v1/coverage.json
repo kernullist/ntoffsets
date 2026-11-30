@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-29T15:44:20Z",
+ "as_of": "2026-11-30T19:31:17Z",
  "totals": {
   "known": 2154,
   "resolved": 2170,
@@ -8,8 +8,8 @@
   "unattempted": 0
  },
  "missing_reasons": {
-  "binary_404": 198,
-  "fetch_error": 4,
+  "binary_404": 191,
+  "fetch_error": 11,
   "pdb_404": 11,
   "undownloadable": 1
  },
