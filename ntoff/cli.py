@@ -567,7 +567,8 @@ def cmd_feed(args: argparse.Namespace) -> int:
     report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.exists() else None
 
     feed = diff.build_feed(store, report)
-    written = diff.write(feed, args.data / "feed", base_url=args.base_url)
+    written = diff.write(feed, args.data / "feed", base_url=args.base_url,
+                         data_base=args.data_base)
 
     # A sequence holding one build has nothing to compare, which is not the
     # same as having compared and found nothing. Conflating the two would turn
@@ -614,6 +615,14 @@ def cmd_feed(args: argparse.Namespace) -> int:
     print()
     for name, path in written.items():
         print(f"  {path}  ({path.stat().st_size/1024:.1f} KiB)")
+
+    # Nobody reviews a feed's links until a subscriber clicks one and gets a
+    # 404, which is how both halves of this came to be wrong in turn. Print
+    # them while the run is still on screen.
+    site = args.base_url.rstrip("/")
+    print()
+    print(f"  feed    -> {site}/v1/feed/changes.xml")
+    print(f"  entries -> {args.data_base.rstrip('/') or site}/v1/build/<key>.json")
     return 0
 
 
@@ -748,6 +757,12 @@ def main(argv: list[str] | None = None) -> int:
     # unset fails visibly; one that is merely wrong does not.
     feed.add_argument("--base-url", default="http://localhost:8017",
                       help="public site root, used for the Atom feed's links")
+    # Same name and same meaning as `site --data-base`. The feed's links split
+    # across both origins: `self` and `alternate` are the site's, every entry
+    # points into `v1/build/`, which the addressed data serves (8.4).
+    feed.add_argument("--data-base", default="",
+                      help="URL the addressed data is served from; "
+                           "empty = the same origin as --base-url")
     _add_common(feed)
     feed.set_defaults(func=cmd_feed)
 

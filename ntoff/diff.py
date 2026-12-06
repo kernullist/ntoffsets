@@ -596,8 +596,16 @@ def _describe(change: dict) -> str:
     return "\n".join(lines)
 
 
-def atom(feed: Feed, *, base_url: str, limit: int = 100) -> str:
+def atom(feed: Feed, *, base_url: str, data_base: str = "",
+         limit: int = 100) -> str:
     generated = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    site = base_url.rstrip("/")
+    # 8.4: the site and the addressed data can be two origins, and an entry
+    # links to `v1/build/<key>.json`, which belongs to the data's. Deployed
+    # split, the site serves the feed and nothing under `v1/build/`, so every
+    # entry link was a 404 -- the one link a reader actually clicks. Empty
+    # means one origin serves both, the same spelling `site --data-base` uses.
+    builds = data_base.rstrip("/") or site
     parts = [
         '<?xml version="1.0" encoding="utf-8"?>',
         '<feed xmlns="http://www.w3.org/2005/Atom">',
@@ -606,8 +614,8 @@ def atom(feed: Feed, *, base_url: str, limit: int = 100) -> str:
         f"<updated>{generated}</updated>",
         # /v1/ like every other path: a feed reader polls `self`, and this
         # one pointed at a directory that has never existed.
-        f'<link rel="self" href="{escape(base_url)}/v1/feed/changes.xml"/>',
-        f'<link rel="alternate" href="{escape(base_url)}/"/>',
+        f'<link rel="self" href="{escape(site)}/v1/feed/changes.xml"/>',
+        f'<link rel="alternate" href="{escape(site)}/"/>',
         "<subtitle>Which kernel structs moved, and in which update. "
         "No entries means nothing moved.</subtitle>",
     ]
@@ -628,7 +636,7 @@ def atom(feed: Feed, *, base_url: str, limit: int = 100) -> str:
             f"<title>{escape(title)}</title>",
             f"<id>{escape(entry_id)}</id>",
             f"<updated>{updated}</updated>",
-            f'<link rel="alternate" href="{escape(base_url)}'
+            f'<link rel="alternate" href="{escape(builds)}'
             f'/v1/build/{change["to_key"]}.json"/>',
             f"<summary>{escape(summary)}</summary>",
             f"<content type=\"text\">{escape(_describe(change))}</content>",
@@ -639,7 +647,8 @@ def atom(feed: Feed, *, base_url: str, limit: int = 100) -> str:
     return "\n".join(parts) + "\n"
 
 
-def write(feed: Feed, feed_dir: Path, *, base_url: str) -> dict[str, Path]:
+def write(feed: Feed, feed_dir: Path, *, base_url: str,
+          data_base: str = "") -> dict[str, Path]:
     feed_dir.mkdir(parents=True, exist_ok=True)
     written: dict[str, Path] = {}
 
@@ -647,7 +656,8 @@ def write(feed: Feed, feed_dir: Path, *, base_url: str) -> dict[str, Path]:
     (feed_dir / "changes.json").write_text(json.dumps(document, indent=1), encoding="utf-8")
     written["changes.json"] = feed_dir / "changes.json"
 
-    (feed_dir / "changes.xml").write_text(atom(feed, base_url=base_url), encoding="utf-8")
+    (feed_dir / "changes.xml").write_text(
+        atom(feed, base_url=base_url, data_base=data_base), encoding="utf-8")
     written["changes.xml"] = feed_dir / "changes.xml"
 
     alias_path = feed_dir / "aliases.json"

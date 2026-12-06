@@ -28,7 +28,9 @@ permissions:
 
 env:
   DATA_BASE: https://${{ github.repository_owner }}.github.io/ntoffsets-data
-  # Where the site is served from, for the Atom feed's own links.
+  # Where the site is served from. The feed needs both: `self` and the
+  # alternate are here, and every entry links into `v1/build/`, which only
+  # DATA_BASE serves (8.4).
   SITE_BASE: https://${{ github.repository_owner }}.github.io/ntoffsets
 
 jobs:
@@ -119,7 +121,7 @@ jobs:
 
       - name: Build the feed and the site
         run: |
-          python -m ntoff feed --base-url "$SITE_BASE"
+          python -m ntoff feed --base-url "$SITE_BASE" --data-base "$DATA_BASE"
           python -m ntoff site --data-out site-data --data-base "$DATA_BASE"
           python -m ntoff status
 
