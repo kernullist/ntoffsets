@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-05T15:46:52Z",
+ "generated": "2026-12-06T15:49:31Z",
  "sequences": [
   {
    "channel": "11-21H2",
@@ -525,27 +525,27 @@
   {
    "channel": "builds/26100",
    "machine": "amd64",
-   "builds": 77,
-   "transitions": 76,
-   "layout_changes": 40,
+   "builds": 79,
+   "transitions": 78,
+   "layout_changes": 41,
    "from_version": "10.0.26100.1",
-   "to_version": "10.0.26100.10032",
+   "to_version": "10.0.26100.10147",
    "from_date": null,
    "to_date": null,
-   "latest_layout": "v2:sha256:3db82f6990146590af6ac1f16b150bd0e9e14cc288115a3a70d98fc51cded1de",
+   "latest_layout": "v2:sha256:162976a9b5424eb7d298820e041877ae526214a124081e6bfd7af0b964a87504",
    "known_missing_in_channel": 0
   },
   {
    "channel": "builds/26100",
    "machine": "arm64",
-   "builds": 24,
-   "transitions": 23,
-   "layout_changes": 19,
+   "builds": 26,
+   "transitions": 25,
+   "layout_changes": 20,
    "from_version": "10.0.26100.1",
-   "to_version": "10.0.26100.10032",
+   "to_version": "10.0.26100.10147",
    "from_date": null,
    "to_date": null,
-   "latest_layout": "v2:sha256:bc18c4d8153100f017f0da6696475ace9ee09589fb5a3e93623afe7cc696dbfb",
+   "latest_layout": "v2:sha256:4c0c3e1b9839a8800b7db16c0f4eba691cfc196875453aaeeb683f50400ff3dd",
    "known_missing_in_channel": 0
   },
   {
@@ -1235,6 +1235,32 @@
    "from_date": null,
    "to_date": null,
    "latest_layout": "v2:sha256:b0e824e7c732e5179ce2bac306e1ed4072265cdf3dd5bc339a8d34b39578c67d",
+   "known_missing_in_channel": 0
+  },
+  {
+   "channel": "builds/29716",
+   "machine": "amd64",
+   "builds": 1,
+   "transitions": 0,
+   "layout_changes": 0,
+   "from_version": "10.0.29716.1001",
+   "to_version": "10.0.29716.1001",
+   "from_date": null,
+   "to_date": null,
+   "latest_layout": "v2:sha256:a9af4fd7308f7ff7c4db9a5e100eede94a5297a1f71b668bfb214983e07384e3",
+   "known_missing_in_channel": 0
+  },
+  {
+   "channel": "builds/29716",
+   "machine": "arm64",
+   "builds": 1,
+   "transitions": 0,
+   "layout_changes": 0,
+   "from_version": "10.0.29716.1001",
+   "to_version": "10.0.29716.1001",
+   "from_date": null,
+   "to_date": null,
+   "latest_layout": "v2:sha256:401996d9901120ba7696fcaba9f12b2f05afe0ca10cd6e6aea814a6c3c323736",
    "known_missing_in_channel": 0
   }
  ],
@@ -108781,6 +108807,65 @@
   },
   {
    "channel": "builds/26100",
+   "machine": "arm64",
+   "from_version": "10.0.26100.10032",
+   "to_version": "10.0.26100.10137",
+   "from_key": "A1257CDCA52D31D1663900C0F8DD169B1",
+   "to_key": "9A1B57F351A20A1AC5FD7B0F0FD1B5931",
+   "from_kb": [
+    "b7d56fa5-000d-49fd-b2a8-2a734a27a70c"
+   ],
+   "kb": [
+    "1465fb16-3004-4cd8-8421-262019088548"
+   ],
+   "date": null,
+   "layout_from": "v2:sha256:bc18c4d8153100f017f0da6696475ace9ee09589fb5a3e93623afe7cc696dbfb",
+   "layout_to": "v2:sha256:4c0c3e1b9839a8800b7db16c0f4eba691cfc196875453aaeeb683f50400ff3dd",
+   "types_changed": [
+    {
+     "type": "PO_MEMORY_IMAGE",
+     "size_from": 1264,
+     "size_to": 1264,
+     "members_added": [
+      "Feature_PlutonIntelFirmwareLoadStatusFix_Enabled",
+      "Feature_RazorLakeCpuIds_Enabled"
+     ],
+     "members_removed": [],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [
+      {
+       "name": "Reserved",
+       "from": "22:10",
+       "to": "24:8"
+      }
+     ],
+     "members_retyped": [],
+     "members_renamed": []
+    }
+   ],
+   "enums_changed": [
+    {
+     "enum": "_POWER_LIMIT_TYPES",
+     "size_from": 4,
+     "size_to": 4,
+     "constants_added": [
+      "CurrentLimitType1",
+      "CurrentLimitType2"
+     ],
+     "constants_removed": [],
+     "constants_renumbered": [
+      {
+       "name": "PowerLimitTypeMax",
+       "from": 5,
+       "to": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "channel": "builds/26100",
    "machine": "amd64",
    "from_version": "10.0.26100.1742",
    "to_version": "10.0.26100.7618",
@@ -117280,6 +117365,65 @@
     {
      "enum": "_RTL_FEATURE_ENABLED_STATE",
      "status": "added"
+    }
+   ]
+  },
+  {
+   "channel": "builds/26100",
+   "machine": "amd64",
+   "from_version": "10.0.26100.10032",
+   "to_version": "10.0.26100.10137",
+   "from_key": "6145578DBF440EC89006E828221066E01",
+   "to_key": "9DDAC2AA765ECC0117C39C91AC20137E1",
+   "from_kb": [
+    "3e0e4e6d-3366-431d-b469-ad868dbf8967"
+   ],
+   "kb": [
+    "1d105b27-d647-4405-8feb-29ec5acd7f0d"
+   ],
+   "date": null,
+   "layout_from": "v2:sha256:3db82f6990146590af6ac1f16b150bd0e9e14cc288115a3a70d98fc51cded1de",
+   "layout_to": "v2:sha256:162976a9b5424eb7d298820e041877ae526214a124081e6bfd7af0b964a87504",
+   "types_changed": [
+    {
+     "type": "PO_MEMORY_IMAGE",
+     "size_from": 1264,
+     "size_to": 1264,
+     "members_added": [
+      "Feature_PlutonIntelFirmwareLoadStatusFix_Enabled",
+      "Feature_RazorLakeCpuIds_Enabled"
+     ],
+     "members_removed": [],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [
+      {
+       "name": "Reserved",
+       "from": "22:10",
+       "to": "24:8"
+      }
+     ],
+     "members_retyped": [],
+     "members_renamed": []
+    }
+   ],
+   "enums_changed": [
+    {
+     "enum": "_POWER_LIMIT_TYPES",
+     "size_from": 4,
+     "size_to": 4,
+     "constants_added": [
+      "CurrentLimitType1",
+      "CurrentLimitType2"
+     ],
+     "constants_removed": [],
+     "constants_renumbered": [
+      {
+       "name": "PowerLimitTypeMax",
+       "from": 5,
+       "to": 7
+      }
+     ]
     }
    ]
   },

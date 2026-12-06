@@ -1,19 +1,19 @@
 {
- "as_of": "2026-12-05T15:46:45Z",
+ "as_of": "2026-12-06T15:49:23Z",
  "totals": {
   "known": 2154,
-  "resolved": 2170,
-  "accounted_missing": 214,
+  "resolved": 2181,
+  "accounted_missing": 215,
   "duplicate_entries": 0,
   "unattempted": 0
  },
  "missing_reasons": {
-  "binary_404": 202,
+  "binary_404": 203,
   "pdb_404": 11,
   "undownloadable": 1
  },
  "defects": 0,
- "no_version_metadata": 804,
+ "no_version_metadata": 809,
  "by_dataset": {
   "arm64/ntoskrnl.exe": {
    "known": 703,
@@ -63,16 +63,16 @@
    }
   },
   "insider/ntoskrnl.exe": {
-   "known": 438,
-   "downloadable": 438,
+   "known": 443,
+   "downloadable": 443,
    "channels": {
-    "builds": 438
+    "builds": 443
    }
   }
  },
  "by_machine": {
-  "amd64": 1310,
-  "arm64": 828,
+  "amd64": 1315,
+  "arm64": 834,
   "x86": 32
  },
  "by_channel": {
@@ -197,9 +197,9 @@
    "unattempted": 0
   },
   "builds": {
-   "resolved": 493,
-   "known": 438,
-   "missing": 115,
+   "resolved": 504,
+   "known": 443,
+   "missing": 116,
    "unattempted": 0
   }
  }
