@@ -45,6 +45,13 @@ jobs:
       # this exact selection and get the same builds. Publishing a result whose
       # sample cannot be reproduced is another way of saying "trust us".
       - name: Re-derive a sample from Microsoft's PDBs
+        # `bash`, not the default `bash -e {0}`: this spelling is the one
+        # GitHub documents as adding `-o pipefail`. The command below pipes
+        # into tee, so without it the step's exit status was tee's, and a
+        # `verify` that returned 1 on a mismatch still produced a green run.
+        # A gate that cannot fail is not a gate; "29 pass, 0 fail, 1 error"
+        # sat under a green check.
+        shell: bash
         run: |
           SEED=$(date -u +%Y%m%d)
           # Not github.event.repository.name: a schedule payload carries no
