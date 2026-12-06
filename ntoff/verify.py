@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
@@ -79,13 +80,35 @@ class Source:
 
     def _read(self, path: str) -> dict:
         if self.remote:
-            request = urllib.request.Request(
-                f"{self.location}/{path}",
-                headers={"User-Agent": "ntoff-verify/1.0"},
-            )
-            with urllib.request.urlopen(request, timeout=60) as response:
-                return json.loads(response.read())
+            return self._get(f"{self.location}/{path}")
         return json.loads((Path(self.location) / path).read_text(encoding="utf-8"))
+
+    # One build costs a manifest, a layout, every type it names and a sample
+    # of bodies; a 30-build run is over a thousand requests against a CDN.
+    # Unretried, one 503 anywhere in that sequence failed the whole build,
+    # and five of the last ten weekly runs reported exactly one such error --
+    # noise that would now be indistinguishable from a real mismatch. Same
+    # shape as `msdl.fetch`: 5xx and transport faults are transient, and a
+    # 404 is an answer rather than a fault, so it is raised at once.
+    @staticmethod
+    def _get(url: str, *, attempts: int = 4) -> dict:
+        delay = 2.0
+        for attempt in range(1, attempts + 1):
+            request = urllib.request.Request(
+                url, headers={"User-Agent": "ntoff-verify/1.0"},
+            )
+            try:
+                with urllib.request.urlopen(request, timeout=60) as response:
+                    return json.loads(response.read())
+            except urllib.error.HTTPError as error:
+                if attempt == attempts or error.code < 500:
+                    raise
+            except (urllib.error.URLError, TimeoutError):
+                if attempt == attempts:
+                    raise
+            time.sleep(delay)
+            delay *= 2
+        raise AssertionError("unreachable")
 
     def build(self, key: str) -> dict:
         return self.get(f"v1/build/{key}.json")
