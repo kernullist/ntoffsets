@@ -395,6 +395,40 @@ def _index_hashes(snapshot: Path) -> set[str]:
     return set(json.loads(gzip.open(snapshot, "rb").read()))
 
 
+def _gate_targets(builds: list[tuple[str, str, str, str]], limit: int | None,
+                  seed: int) -> list[tuple[str, str, str]]:
+    """Choose which stored builds the oracle reads this run (13-2).
+
+    This was `targets[:limit]`, and `read_builds()` is ordered by file name,
+    which is the symbol key -- so the prefix was the same twelve lowest-keyed
+    builds every week, for as long as the weekly job had been running. A build
+    Microsoft shipped yesterday is no likelier to sort low than any other, so
+    the one era neither parser had ever been read against was the only era the
+    oracle never saw. The job was green for re-answering a question it had
+    already answered twelve different ways.
+
+    Breadth across eras is the point, so: half the budget to the newest
+    builds, which is where the unseen actually is, and the rest a seeded
+    sample of everything older, so the eras rotate run to run. Seeded like
+    `verify`, because a selection nobody can reproduce is not evidence. A
+    build with no release date -- Insider, mostly -- has no era to be newest
+    in, so it waits for the sample rather than crowding out one that has.
+    """
+    import random
+
+    if limit is None or limit >= len(builds):
+        return [build[:3] for build in builds]
+    if limit <= 0:
+        return []
+
+    newest = sorted(builds, key=lambda build: (build[3], build[0]), reverse=True)
+    recent = newest[: max(1, limit // 2)]
+    held = {build[0] for build in recent}
+    older = [build for build in builds if build[0] not in held]
+    sample = random.Random(seed).sample(older, min(limit - len(recent), len(older)))
+    return [build[:3] for build in recent + sample]
+
+
 def cmd_gate(args: argparse.Namespace) -> int:
     from . import dia
 
@@ -407,19 +441,27 @@ def cmd_gate(args: argparse.Namespace) -> int:
     if args.local:
         key = read_pe_info(LOCAL_KERNEL).pdb_key
         targets.append((key.key, key.pdb_name, "local"))
+    stored: list[tuple[str, str, str, str]] = []
     for build in store_mod.Store(args.data).read_builds():
         symbol_key = build.get("symbol_key") or build["key"].replace("-", "")
         if args.local and symbol_key == targets[0][0]:
             continue
-        targets.append((symbol_key, build["pdb_name"],
-                        build.get("file_version") or f"{build['machine']} {symbol_key[:10]}"))
-    if args.limit:
-        targets = targets[: args.limit]
+        stored.append((symbol_key, build["pdb_name"],
+                       build.get("file_version") or f"{build['machine']} {symbol_key[:10]}",
+                       build.get("release_date") or ""))
+    # `--local` asked for one specific build; it is the only target here that
+    # is not this run's choice to make, so it comes out of the budget first.
+    budget = max(args.limit - len(targets), 0) if args.limit else None
+    targets += _gate_targets(stored, budget, args.seed)
     if not targets:
         print("nothing to gate; run `collect` first")
         return 1
 
     extract.build()
+    chosen = len(targets) - (1 if args.local else 0)
+    print(f"cross-checking {chosen} of {len(stored)} stored build(s)"
+          + (" plus the local kernel" if args.local else "")
+          + f" against DIA, seed {args.seed}")
     passed = failed = 0
     findings: list[str] = []
 
@@ -741,6 +783,8 @@ def main(argv: list[str] | None = None) -> int:
     gate.add_argument("--local", action="store_true")
     gate.add_argument("--gate-only", action="store_true")
     gate.add_argument("--limit", type=int)
+    gate.add_argument("--seed", type=int, default=0,
+                      help="sample seed, so a run's selection is reproducible")
     _add_common(gate)
     gate.set_defaults(func=cmd_gate)
 

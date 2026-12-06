@@ -62,5 +62,13 @@ jobs:
       # is to catch a reader that disagrees with Microsoft's own, which shows up
       # within a handful of builds. Breadth across eras beats depth in one --
       # a parser breaks on the eras it has never seen.
+      #
+      # The seed rotates with the date, as `verify`'s does. Without one the
+      # selection was fixed, and a fixed selection re-asks a question it has
+      # already answered while the newest era -- the only one neither parser
+      # has been read against -- never gets asked at all. The run prints the
+      # seed, so a failure can be reproduced exactly.
       - name: Cross-check against DIA
-        run: python -m ntoff gate --limit ${{ inputs.builds || 12 }}
+        run: |
+          $seed = (Get-Date).ToUniversalTime().ToString('yyyyMMdd')
+          python -m ntoff gate --limit ${{ inputs.builds || 12 }} --seed $seed
