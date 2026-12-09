@@ -2,10 +2,33 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 <title>ntoffsets kernel layout changes</title>
 <id>urn:ntoffsets:feed:changes</id>
-<updated>2026-12-08T18:41:10Z</updated>
+<updated>2026-12-09T21:15:46Z</updated>
 <link rel="self" href="https://kernullist.github.io/ntoffsets/v1/feed/changes.xml"/>
 <link rel="alternate" href="https://kernullist.github.io/ntoffsets/"/>
 <subtitle>Which kernel structs moved, and in which update. No entries means nothing moved.</subtitle>
+<entry>
+<title>11-26H1 amd64 KB5132265 -&gt; KB5135564: _SEP_AGENT_ID_DESCRIPTOR, _TOKEN</title>
+<id>urn:ntoffsets:feed:changes:727CCEC0D7555847C4444DE4A55320F01:B14557A99C5EA9A58AE8D68448D96A931</id>
+<updated>2026-12-08T00:00:00Z</updated>
+<link rel="alternate" href="https://kernullist.github.io/ntoffsets-data/v1/build/B14557A99C5EA9A58AE8D68448D96A931.json"/>
+<summary>2 type(s) changed in KB5135564 (11-26H1, amd64)</summary>
+<content type="text">_SEP_AGENT_ID_DESCRIPTOR: added
+_TOKEN: size 0x5c8 -&gt; 0x5d0; added: AgentIdDescriptor, AgentIdInitializationComplete; moved: 3</content>
+</entry>
+<entry>
+<title>11-24H2 amd64 10.0.26100.9974 -&gt; 10.0.26100.10248: PO_MEMORY_IMAGE, _EXT_IOMMU_FUNCTION_TABLE_EXTENDED, _KPRCB, _POP_HIBER_CONTEXT, and 3 more</title>
+<id>urn:ntoffsets:feed:changes:CE884F70F5A9025D53DB35D8BE8BFF791:21A72870B43DE2BD731DCBDAA3A5643F1</id>
+<updated>2026-12-08T00:00:00Z</updated>
+<link rel="alternate" href="https://kernullist.github.io/ntoffsets-data/v1/build/21A72870B43DE2BD731DCBDAA3A5643F1.json"/>
+<summary>6 type(s) changed in KB5135566 (11-24H2, amd64)</summary>
+<content type="text">PO_MEMORY_IMAGE: added: Feature_PlutonAmdDynamicUpgrade_Enabled, Feature_PlutonDynamicUpgradeStxTpmEnabledFix_Enabled, Feature_PlutonMdsMeasurement_Enabled, Feature_PlutonQcDynamicUpgradeFailureTelemetry_Enabled, Feature_PlutonQualcommDynamicUpgrade_Enabled; removed: Feature_PlutonDynamicUpgrade_Enabled, Feature_StxTpmFix_Enabled; bitfields: 5; renamed: Feature_PlutonMDS_Enabled -&gt; Feature_PlutonIntelDynamicUpgrade_Enabled, Feature_IntelDynamicUpgrade_Enabled -&gt; Feature_PlutonKSP_Enabled
+_EXT_IOMMU_FUNCTION_TABLE_EXTENDED: size 0xb8 -&gt; 0xb0; removed: SetDeviceSvmCapabilitiesLegacy
+_KPRCB: moved: 6; resized: 2; retyped: 1
+_POP_HIBER_CONTEXT: removed: Feature_Servicing_ARM64_LLVMHibernate_Enabled
+_PROCESSOR_POWER_STATE: size 0x238 -&gt; 0x248; added: LastQosAction, ShortThreadGuardActive, ShortThreadGuardStartTime, UpgradeGuardPad
+_REGISTERED_IOMMU: size 0x220 -&gt; 0x218; moved: 16; resized: 1
+_VRF_RULE_CLASS_ID: added: DifPluginMemTracking; removed: ReservedForDVRF57</content>
+</entry>
 <entry>
 <title>11-26H1 amd64 10.0.28000.3501 -&gt; KB5132265: PO_MEMORY_IMAGE, _HEAP_PG_CONTEXT, _KPRCB, _LOADER_PARAMETER_EXTENSION, and 6 more</title>
 <id>urn:ntoffsets:feed:changes:C66CB99A9B4D22E7ADF0F4EE888CBB4D1:727CCEC0D7555847C4444DE4A55320F01</id>
@@ -1727,8 +1750,8 @@ _WOB_INFORMATION_CLASS: added
 _WORK_QUEUE_TYPE: added</content>
 </entry>
 <entry>
-<title>1607 amd64 10.0.14393.9418 -&gt; 10.0.14393.9514: BATTERY_REPORTING_SCALE, CMP_OFFSET_ARRAY, DOCK_INTERFACE, LIST_ENTRY32, and 1233 more</title>
-<id>urn:ntoffsets:feed:changes:FA69FA29B4F64187A5AD63FD89F754261:D9CB86FB897E4F7D9155D80F643944CB1</id>
+<title>1607 amd64 10.0.14393.9512 -&gt; 10.0.14393.9514: BATTERY_REPORTING_SCALE, CMP_OFFSET_ARRAY, DOCK_INTERFACE, LIST_ENTRY32, and 1233 more</title>
+<id>urn:ntoffsets:feed:changes:02CCEE0324D34813AD3CA6BC850FF8731:D9CB86FB897E4F7D9155D80F643944CB1</id>
 <updated>2026-09-14T00:00:00Z</updated>
 <link rel="alternate" href="https://kernullist.github.io/ntoffsets-data/v1/build/D9CB86FB897E4F7D9155D80F643944CB1.json"/>
 <summary>1046 type(s) changed in KB5129239 (1607, amd64)</summary>
@@ -4299,21 +4322,5 @@ _SYSTEM_INFORMATION_CLASS: added: SystemRuntimeAttestationReport; renumbered: Ma
 <link rel="alternate" href="https://kernullist.github.io/ntoffsets-data/v1/build/323FB94F2067B69B3CA879EDC847E5BB1.json"/>
 <summary>0 type(s) changed in KB5067112 (11-23H2, amd64)</summary>
 <content type="text">_RTL_FEATURE_CONFIGURATION_PRIORITY: added: FeatureConfigurationPriorityConfigurationSystem; removed: FeatureConfigurationPriorityReserved11</content>
-</entry>
-<entry>
-<title>11-22H2 arm64 KB5065431 -&gt; KB5066793: PO_MEMORY_IMAGE</title>
-<id>urn:ntoffsets:feed:changes:F9F827A33D74A237A04C6CF27EDCEAC71:66D5FB8CAB854FFDE890D8FF15ADBD0B1</id>
-<updated>2025-10-14T00:00:00Z</updated>
-<link rel="alternate" href="https://kernullist.github.io/ntoffsets-data/v1/build/66D5FB8CAB854FFDE890D8FF15ADBD0B1.json"/>
-<summary>1 type(s) changed in KB5066793 (11-22H2, arm64)</summary>
-<content type="text">PO_MEMORY_IMAGE: removed: Feature_HibernateRelaxVBSPolicy_Enabled</content>
-</entry>
-<entry>
-<title>11-22H2 amd64 10.0.22621.5909 -&gt; 10.0.22621.6060: PO_MEMORY_IMAGE</title>
-<id>urn:ntoffsets:feed:changes:621801E9DBEB95A617726F00B9A767101:33BAAFAED913D5F0180FF18F587357161</id>
-<updated>2025-10-14T00:00:00Z</updated>
-<link rel="alternate" href="https://kernullist.github.io/ntoffsets-data/v1/build/33BAAFAED913D5F0180FF18F587357161.json"/>
-<summary>1 type(s) changed in KB5066793 (11-22H2, amd64)</summary>
-<content type="text">PO_MEMORY_IMAGE: removed: Feature_HibernateRelaxVBSPolicy_Enabled</content>
 </entry>
 </feed>

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-08T18:41:10Z",
+ "generated": "2026-12-09T21:15:46Z",
  "sequences": [
   {
    "channel": "11-21H2",
@@ -83,14 +83,14 @@
   {
    "channel": "11-24H2",
    "machine": "amd64",
-   "builds": 63,
-   "transitions": 62,
-   "layout_changes": 36,
+   "builds": 64,
+   "transitions": 63,
+   "layout_changes": 37,
    "from_version": "10.0.26100.1",
-   "to_version": "10.0.26100.9974",
+   "to_version": "10.0.26100.10248",
    "from_date": null,
-   "to_date": "2026-11-10",
-   "latest_layout": "v2:sha256:d9ee8bb50406fdaaa4477e5afa266b7bdf51478d9148c79d37cb78394af5d1e7",
+   "to_date": "2026-12-08",
+   "latest_layout": "v2:sha256:c826e09af468c6c80ed91244af2e22901db4608baa20fa562beac9f29c2a5c6f",
    "known_missing_in_channel": 5
   },
   {
@@ -122,14 +122,14 @@
   {
    "channel": "11-26H1",
    "machine": "amd64",
-   "builds": 19,
-   "transitions": 18,
-   "layout_changes": 13,
+   "builds": 20,
+   "transitions": 19,
+   "layout_changes": 14,
    "from_version": "10.0.28000.1575",
    "to_version": null,
    "from_date": "2026-02-10",
-   "to_date": "2026-11-19",
-   "latest_layout": "v2:sha256:148972173fa7a86f564f660a5b915ab724601990d4d4759d14d625fc00886eb6",
+   "to_date": "2026-12-08",
+   "latest_layout": "v2:sha256:cffe5fda93bfab80f52ce9db571be1c0277d4fd02b7bb7990cabca672ca23942",
    "known_missing_in_channel": 1
   },
   {
@@ -174,13 +174,13 @@
   {
    "channel": "1607",
    "machine": "amd64",
-   "builds": 174,
-   "transitions": 173,
+   "builds": 176,
+   "transitions": 175,
    "layout_changes": 39,
    "from_version": "10.0.14393.0",
-   "to_version": "10.0.14393.9685",
+   "to_version": "10.0.14393.9782",
    "from_date": null,
-   "to_date": "2026-11-10",
+   "to_date": "2026-12-08",
    "latest_layout": "v2:sha256:82eb24939e6ab6bf1d148b8983c775d48c8532c9c917f40df5b29e4640ec1fa2",
    "known_missing_in_channel": 3
   },
@@ -252,13 +252,13 @@
   {
    "channel": "1809",
    "machine": "amd64",
-   "builds": 156,
-   "transitions": 155,
+   "builds": 157,
+   "transitions": 156,
    "layout_changes": 34,
    "from_version": "10.0.17763.1",
    "to_version": null,
    "from_date": null,
-   "to_date": "2026-11-13",
+   "to_date": "2026-12-08",
    "latest_layout": "v2:sha256:57430fded580542450df3728d9a90161b38b2488e803c391524ba2dec59e4f02",
    "known_missing_in_channel": 24
   },
@@ -382,13 +382,13 @@
   {
    "channel": "21H2",
    "machine": "amd64",
-   "builds": 47,
-   "transitions": 46,
+   "builds": 48,
+   "transitions": 47,
    "layout_changes": 16,
    "from_version": "10.0.19041.1288",
    "to_version": null,
    "from_date": "2021-10-12",
-   "to_date": "2026-11-13",
+   "to_date": "2026-12-08",
    "latest_layout": "v2:sha256:b05c15e1b559d5738d935ac7c45ebe567955d11b4e0eae47955b4fe221319231",
    "known_missing_in_channel": 3
   },
@@ -1265,6 +1265,360 @@
   }
  ],
  "changes": [
+  {
+   "channel": "11-26H1",
+   "machine": "amd64",
+   "from_version": null,
+   "to_version": null,
+   "from_key": "727CCEC0D7555847C4444DE4A55320F01",
+   "to_key": "B14557A99C5EA9A58AE8D68448D96A931",
+   "from_kb": [
+    "KB5132265"
+   ],
+   "kb": [
+    "KB5135564"
+   ],
+   "date": "2026-12-08",
+   "layout_from": "v2:sha256:148972173fa7a86f564f660a5b915ab724601990d4d4759d14d625fc00886eb6",
+   "layout_to": "v2:sha256:cffe5fda93bfab80f52ce9db571be1c0277d4fd02b7bb7990cabca672ca23942",
+   "types_changed": [
+    {
+     "type": "_SEP_AGENT_ID_DESCRIPTOR",
+     "status": "added",
+     "size_from": null,
+     "size_to": 32
+    },
+    {
+     "type": "_TOKEN",
+     "size_from": 1480,
+     "size_to": 1488,
+     "members_added": [
+      "AgentIdDescriptor",
+      "AgentIdInitializationComplete"
+     ],
+     "members_removed": [],
+     "members_moved": [
+      {
+       "name": "AntiTamperEntry",
+       "from": 1464,
+       "to": 1472
+      },
+      {
+       "name": "AntiTamperSidHash",
+       "from": 1192,
+       "to": 1200
+      },
+      {
+       "name": "VariablePart",
+       "from": 1472,
+       "to": 1480
+      }
+     ],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    }
+   ],
+   "enums_changed": []
+  },
+  {
+   "channel": "11-24H2",
+   "machine": "amd64",
+   "from_version": "10.0.26100.9974",
+   "to_version": "10.0.26100.10248",
+   "from_key": "CE884F70F5A9025D53DB35D8BE8BFF791",
+   "to_key": "21A72870B43DE2BD731DCBDAA3A5643F1",
+   "from_kb": [
+    "KB5132061"
+   ],
+   "kb": [
+    "KB5135566"
+   ],
+   "date": "2026-12-08",
+   "layout_from": "v2:sha256:d9ee8bb50406fdaaa4477e5afa266b7bdf51478d9148c79d37cb78394af5d1e7",
+   "layout_to": "v2:sha256:c826e09af468c6c80ed91244af2e22901db4608baa20fa562beac9f29c2a5c6f",
+   "types_changed": [
+    {
+     "type": "PO_MEMORY_IMAGE",
+     "size_from": 1264,
+     "size_to": 1264,
+     "members_added": [
+      "Feature_PlutonAmdDynamicUpgrade_Enabled",
+      "Feature_PlutonDynamicUpgradeStxTpmEnabledFix_Enabled",
+      "Feature_PlutonMdsMeasurement_Enabled",
+      "Feature_PlutonQcDynamicUpgradeFailureTelemetry_Enabled",
+      "Feature_PlutonQualcommDynamicUpgrade_Enabled"
+     ],
+     "members_removed": [
+      "Feature_PlutonDynamicUpgrade_Enabled",
+      "Feature_StxTpmFix_Enabled"
+     ],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [
+      {
+       "name": "DevControlInitialized",
+       "from": "12:1",
+       "to": "11:1"
+      },
+      {
+       "name": "Feature_PlutonNVDynamicUpgrade_Enabled",
+       "from": "13:1",
+       "to": "12:1"
+      },
+      {
+       "name": "Feature_PlutonNvidiaDriver_Enabled",
+       "from": "15:1",
+       "to": "16:1"
+      },
+      {
+       "name": "Feature_PlutonNvidiaN1c_Enabled",
+       "from": "14:1",
+       "to": "15:1"
+      },
+      {
+       "name": "Reserved",
+       "from": "19:13",
+       "to": "22:10"
+      }
+     ],
+     "members_retyped": [],
+     "members_renamed": [
+      {
+       "from": "Feature_PlutonMDS_Enabled",
+       "to": "Feature_PlutonIntelDynamicUpgrade_Enabled",
+       "offset": 1148,
+       "size": 4
+      },
+      {
+       "from": "Feature_IntelDynamicUpgrade_Enabled",
+       "to": "Feature_PlutonKSP_Enabled",
+       "offset": 1148,
+       "size": 4
+      }
+     ]
+    },
+    {
+     "type": "_EXT_IOMMU_FUNCTION_TABLE_EXTENDED",
+     "size_from": 184,
+     "size_to": 176,
+     "members_added": [],
+     "members_removed": [
+      "SetDeviceSvmCapabilitiesLegacy"
+     ],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_KPRCB",
+     "size_from": 52992,
+     "size_to": 52992,
+     "members_added": [],
+     "members_removed": [],
+     "members_moved": [
+      {
+       "name": "DpcWatchdogDpc",
+       "from": 35544,
+       "to": 35560
+      },
+      {
+       "name": "ForceIdleDpc",
+       "from": 35480,
+       "to": 35496
+      },
+      {
+       "name": "PrcbPad90",
+       "from": 35456,
+       "to": 35472
+      },
+      {
+       "name": "PrcbPad96",
+       "from": 35448,
+       "to": 35464
+      },
+      {
+       "name": "PrcbPad98",
+       "from": 35608,
+       "to": 35624
+      },
+      {
+       "name": "ScbList",
+       "from": 35464,
+       "to": 35480
+      }
+     ],
+     "members_resized": [
+      {
+       "name": "PowerState",
+       "from": 568,
+       "to": 584
+      },
+      {
+       "name": "PrcbPad98",
+       "from": 56,
+       "to": 40
+      }
+     ],
+     "members_rebitted": [],
+     "members_retyped": [
+      {
+       "name": "PrcbPad98",
+       "from": "unsigned __int64[7]",
+       "to": "unsigned __int64[5]"
+      }
+     ],
+     "members_renamed": []
+    },
+    {
+     "type": "_POP_HIBER_CONTEXT",
+     "size_from": 496,
+     "size_to": 496,
+     "members_added": [],
+     "members_removed": [
+      "Feature_Servicing_ARM64_LLVMHibernate_Enabled"
+     ],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_PROCESSOR_POWER_STATE",
+     "size_from": 568,
+     "size_to": 584,
+     "members_added": [
+      "LastQosAction",
+      "ShortThreadGuardActive",
+      "ShortThreadGuardStartTime",
+      "UpgradeGuardPad"
+     ],
+     "members_removed": [],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_REGISTERED_IOMMU",
+     "size_from": 544,
+     "size_to": 536,
+     "members_added": [],
+     "members_removed": [],
+     "members_moved": [
+      {
+       "name": "Capabilities",
+       "from": 472,
+       "to": 464
+      },
+      {
+       "name": "DomainIdBitmap",
+       "from": 456,
+       "to": 448
+      },
+      {
+       "name": "DomainIdBitmapLock",
+       "from": 448,
+       "to": 440
+      },
+      {
+       "name": "Flags",
+       "from": 392,
+       "to": 384
+      },
+      {
+       "name": "Identifier",
+       "from": 516,
+       "to": 508
+      },
+      {
+       "name": "KnownType",
+       "from": 476,
+       "to": 468
+      },
+      {
+       "name": "MaximumAsids",
+       "from": 512,
+       "to": 504
+      },
+      {
+       "name": "MaximumDomainIds",
+       "from": 440,
+       "to": 432
+      },
+      {
+       "name": "MsiAddress",
+       "from": 496,
+       "to": 488
+      },
+      {
+       "name": "MsiData",
+       "from": 504,
+       "to": 496
+      },
+      {
+       "name": "PageHandling",
+       "from": 400,
+       "to": 392
+      },
+      {
+       "name": "PciBus",
+       "from": 484,
+       "to": 476
+      },
+      {
+       "name": "PciSegment",
+       "from": 480,
+       "to": 472
+      },
+      {
+       "name": "PciSlot",
+       "from": 488,
+       "to": 480
+      },
+      {
+       "name": "ReservedDevices",
+       "from": 536,
+       "to": 528
+      },
+      {
+       "name": "ResourceId",
+       "from": 520,
+       "to": 512
+      }
+     ],
+     "members_resized": [
+      {
+       "name": "FunctionTableExtended",
+       "from": 184,
+       "to": 176
+      }
+     ],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    }
+   ],
+   "enums_changed": [
+    {
+     "enum": "_VRF_RULE_CLASS_ID",
+     "size_from": 4,
+     "size_to": 4,
+     "constants_added": [
+      "DifPluginMemTracking"
+     ],
+     "constants_removed": [
+      "ReservedForDVRF57"
+     ],
+     "constants_renumbered": []
+    }
+   ]
+  },
   {
    "channel": "11-26H1",
    "machine": "amd64",
@@ -17729,12 +18083,12 @@
   {
    "channel": "1607",
    "machine": "amd64",
-   "from_version": "10.0.14393.9418",
+   "from_version": "10.0.14393.9512",
    "to_version": "10.0.14393.9514",
-   "from_key": "FA69FA29B4F64187A5AD63FD89F754261",
+   "from_key": "02CCEE0324D34813AD3CA6BC850FF8731",
    "to_key": "D9CB86FB897E4F7D9155D80F643944CB1",
    "from_kb": [
-    "KB5120418"
+    "KB5123099"
    ],
    "kb": [
     "KB5129239"
