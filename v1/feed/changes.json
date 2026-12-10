@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-09T21:15:46Z",
+ "generated": "2026-12-10T22:59:22Z",
  "sequences": [
   {
    "channel": "11-21H2",
@@ -96,14 +96,14 @@
   {
    "channel": "11-24H2",
    "machine": "arm64",
-   "builds": 58,
-   "transitions": 57,
-   "layout_changes": 34,
+   "builds": 59,
+   "transitions": 58,
+   "layout_changes": 35,
    "from_version": null,
-   "to_version": "10.0.26100.9974",
+   "to_version": null,
    "from_date": "2024-06-15",
-   "to_date": "2026-11-10",
-   "latest_layout": "v2:sha256:ad6a060793f75c99e3bbf68577afefd850ce4e8e3223ea1d8ce499e0f6e71ca1",
+   "to_date": "2026-12-08",
+   "latest_layout": "v2:sha256:8b9a8eeb96377ced81aba843884f495e1505b66bb3ccc8d4da66578f24f69d8c",
    "known_missing_in_channel": 5
   },
   {
@@ -135,14 +135,14 @@
   {
    "channel": "11-26H1",
    "machine": "arm64",
-   "builds": 15,
-   "transitions": 14,
-   "layout_changes": 9,
+   "builds": 16,
+   "transitions": 15,
+   "layout_changes": 10,
    "from_version": null,
    "to_version": null,
    "from_date": "2026-02-10",
-   "to_date": "2026-10-13",
-   "latest_layout": "v2:sha256:edaba6ab0d9729a87dd941574a6a0d1d89850fc1cbe37b1bda26847cf805ca6b",
+   "to_date": "2026-12-08",
+   "latest_layout": "v2:sha256:b30dce5ca6038323b636c54fa84d61f1bbe215c9710c46f13402cdae2c3f3b75",
    "known_missing_in_channel": 1
   },
   {
@@ -395,13 +395,13 @@
   {
    "channel": "21H2",
    "machine": "arm64",
-   "builds": 43,
-   "transitions": 42,
+   "builds": 44,
+   "transitions": 43,
    "layout_changes": 13,
    "from_version": null,
    "to_version": null,
    "from_date": "2023-06-13",
-   "to_date": "2026-11-13",
+   "to_date": "2026-12-08",
    "latest_layout": "v2:sha256:7f5fdcc4b0a34ea15592cce565659f111ec3f00212153bbd79f7f21de0f3c87b",
    "known_missing_in_channel": 3
   },
@@ -1267,6 +1267,1024 @@
  "changes": [
   {
    "channel": "11-26H1",
+   "machine": "arm64",
+   "from_version": null,
+   "to_version": null,
+   "from_key": "21D1E17589DB480AF70592C92DF3173C1",
+   "to_key": "6966E31DCC6BA10AD363FAAAC45CA82F1",
+   "from_kb": [
+    "KB5127646"
+   ],
+   "kb": [
+    "KB5135564"
+   ],
+   "date": "2026-12-08",
+   "layout_from": "v2:sha256:edaba6ab0d9729a87dd941574a6a0d1d89850fc1cbe37b1bda26847cf805ca6b",
+   "layout_to": "v2:sha256:b30dce5ca6038323b636c54fa84d61f1bbe215c9710c46f13402cdae2c3f3b75",
+   "types_changed": [
+    {
+     "type": "PO_MEMORY_IMAGE",
+     "size_from": 1272,
+     "size_to": 1280,
+     "members_added": [
+      "Feature_IntelDynamicUpgrade_Enabled"
+     ],
+     "members_removed": [],
+     "members_moved": [
+      {
+       "name": "BitlockerKeyPfns",
+       "from": 1208,
+       "to": 1216
+      },
+      {
+       "name": "BootFlags",
+       "from": 1184,
+       "to": 1192
+      },
+      {
+       "name": "DevControlPciLocation",
+       "from": 1264,
+       "to": 1272
+      },
+      {
+       "name": "Feature_HibernateRelaxVBSPolicy_Enabled",
+       "from": 1263,
+       "to": 1271
+      },
+      {
+       "name": "HardwareSignature",
+       "from": 1240,
+       "to": 1248
+      },
+      {
+       "name": "HighestPhysicalPage",
+       "from": 1200,
+       "to": 1208
+      },
+      {
+       "name": "HvEntryPoint",
+       "from": 1160,
+       "to": 1168
+      },
+      {
+       "name": "HvPageTableRoot",
+       "from": 1152,
+       "to": 1160
+      },
+      {
+       "name": "HvReservedTransitionAddress",
+       "from": 1168,
+       "to": 1176
+      },
+      {
+       "name": "HvReservedTransitionAddressSize",
+       "from": 1176,
+       "to": 1184
+      },
+      {
+       "name": "Reserved",
+       "from": 1148,
+       "to": 1152
+      },
+      {
+       "name": "RestoreProcessorStateRoutine",
+       "from": 1192,
+       "to": 1200
+      },
+      {
+       "name": "SMBiosMajorVersion",
+       "from": 1260,
+       "to": 1268
+      },
+      {
+       "name": "SMBiosMinorVersion",
+       "from": 1261,
+       "to": 1269
+      },
+      {
+       "name": "SMBiosTableLength",
+       "from": 1256,
+       "to": 1264
+      },
+      {
+       "name": "SMBiosTablePhysicalAddress",
+       "from": 1248,
+       "to": 1256
+      },
+      {
+       "name": "USBCoreId",
+       "from": 1262,
+       "to": 1270
+      }
+     ],
+     "members_resized": [],
+     "members_rebitted": [
+      {
+       "name": "Reserved",
+       "from": "19:13",
+       "to": "0:13"
+      }
+     ],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "RTLP_HP_LFH_PERF_FLAGS",
+     "size_from": 4,
+     "size_to": 4,
+     "members_added": [
+      "PgDelayFreeAmountHigh"
+     ],
+     "members_removed": [],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [
+      {
+       "name": "Spare",
+       "from": "18:6",
+       "to": "19:5"
+      }
+     ],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_ETHREAD",
+     "size_from": 1912,
+     "size_to": 1912,
+     "members_added": [],
+     "members_removed": [],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": [
+      {
+       "from": "UpdateTebSpareByte2",
+       "to": "EtwThreadStackRundownPriorityFloorCount",
+       "offset": 1875,
+       "size": 1
+      }
+     ]
+    },
+    {
+     "type": "_HEAP_LFH_CONTEXT",
+     "size_from": 1728,
+     "size_to": 1728,
+     "members_added": [],
+     "members_removed": [],
+     "members_moved": [
+      {
+       "name": "AffinityModArray",
+       "from": 64,
+       "to": 56
+      },
+      {
+       "name": "Config",
+       "from": 76,
+       "to": 68
+      },
+      {
+       "name": "EncodeKey",
+       "from": 88,
+       "to": 80
+      },
+      {
+       "name": "LockType",
+       "from": 73,
+       "to": 65
+      },
+      {
+       "name": "MaxAffinity",
+       "from": 72,
+       "to": 64
+      },
+      {
+       "name": "MemStatsOffset",
+       "from": 74,
+       "to": 66
+      },
+      {
+       "name": "TlsSlotIndex",
+       "from": 84,
+       "to": 76
+      }
+     ],
+     "members_resized": [
+      {
+       "name": "Callbacks",
+       "from": 56,
+       "to": 48
+      }
+     ],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_HEAP_PAGE_RANGE_DESCRIPTOR",
+     "size_from": 32,
+     "size_to": 32,
+     "members_added": [],
+     "members_removed": [
+      "ListEntry"
+     ],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": [
+      {
+       "from": "SuballocatorState",
+       "to": "Spare",
+       "offset": 27,
+       "size": 1
+      }
+     ]
+    },
+    {
+     "type": "_HEAP_PG_CONTEXT",
+     "size_from": 88,
+     "size_to": 144,
+     "members_added": [
+      "BusyDescriptorCount",
+      "BusyDescriptors",
+      "DelayFreeMemoryLimit",
+      "DelayFreedDescriptorCount",
+      "DelayFreedDescriptors",
+      "EnvHandle",
+      "Flags",
+      "Lock",
+      "LockType"
+     ],
+     "members_removed": [
+      "UseFillPatternOnly"
+     ],
+     "members_moved": [
+      {
+       "name": "Config",
+       "from": 85,
+       "to": 91
+      },
+      {
+       "name": "FillPatternKey",
+       "from": 84,
+       "to": 89
+      },
+      {
+       "name": "HeapForLogging",
+       "from": 64,
+       "to": 56
+      },
+      {
+       "name": "MaxAllocationSize",
+       "from": 72,
+       "to": 80
+      }
+     ],
+     "members_resized": [
+      {
+       "name": "Callbacks",
+       "from": 56,
+       "to": 48
+      }
+     ],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_HEAP_SEG_CONTEXT",
+     "size_from": 192,
+     "size_to": 192,
+     "members_added": [],
+     "members_removed": [
+      "DelayFreePageRanges"
+     ],
+     "members_moved": [
+      {
+       "name": "FreeSegmentList",
+       "from": 128,
+       "to": 120
+      },
+      {
+       "name": "FreeSegmentListLock",
+       "from": 120,
+       "to": 112
+      },
+      {
+       "name": "PgContext",
+       "from": 144,
+       "to": 136
+      }
+     ],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_HEAP_SUBALLOCATOR_CALLBACKS",
+     "size_from": 56,
+     "size_to": 48,
+     "members_added": [],
+     "members_removed": [
+      "AccessState"
+     ],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_HEAP_VS_CONTEXT",
+     "size_from": 104,
+     "size_to": 96,
+     "members_added": [],
+     "members_removed": [],
+     "members_moved": [
+      {
+       "name": "AffinityMgr",
+       "from": 72,
+       "to": 64
+      },
+      {
+       "name": "FreeCommittedUnits",
+       "from": 96,
+       "to": 88
+      },
+      {
+       "name": "TotalCommittedUnits",
+       "from": 88,
+       "to": 80
+      }
+     ],
+     "members_resized": [
+      {
+       "name": "Callbacks",
+       "from": 56,
+       "to": 48
+      }
+     ],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_KPRCB",
+     "size_from": 41088,
+     "size_to": 41088,
+     "members_added": [
+      "ContextXStateHeader",
+      "PrcbPad22a"
+     ],
+     "members_removed": [],
+     "members_moved": [
+      {
+       "name": "CompactionMaskInit",
+       "from": 5936,
+       "to": 5944
+      },
+      {
+       "name": "CurrentDpcRoutine",
+       "from": 5784,
+       "to": 5792
+      },
+      {
+       "name": "CurrentDpcRuntimeHistoryCached",
+       "from": 5792,
+       "to": 5800
+      },
+      {
+       "name": "CurrentDpcStartTime",
+       "from": 5800,
+       "to": 5808
+      },
+      {
+       "name": "CycleAccumulationInitialized",
+       "from": 5836,
+       "to": 5844
+      },
+      {
+       "name": "CycleTimeQpc",
+       "from": 5920,
+       "to": 5928
+      },
+      {
+       "name": "DeviceInterrupts",
+       "from": 5816,
+       "to": 5824
+      },
+      {
+       "name": "DpcDelegateThread",
+       "from": 5808,
+       "to": 5816
+      },
+      {
+       "name": "DpcRuntimeHistoryCleanupTime",
+       "from": 5776,
+       "to": 5784
+      },
+      {
+       "name": "DpcRuntimeHistoryHashTable",
+       "from": 5768,
+       "to": 5776
+      },
+      {
+       "name": "DpcWatchdogDpc",
+       "from": 5848,
+       "to": 5856
+      },
+      {
+       "name": "ForceIdleDpc",
+       "from": 5704,
+       "to": 5712
+      },
+      {
+       "name": "IsrDpcStats",
+       "from": 5824,
+       "to": 5832
+      },
+      {
+       "name": "KeAlignmentFixupCount",
+       "from": 5832,
+       "to": 5840
+      },
+      {
+       "name": "MmSpinLockOrdering",
+       "from": 5840,
+       "to": 5848
+      },
+      {
+       "name": "NumberOfSecureFaults",
+       "from": 5928,
+       "to": 5936
+      },
+      {
+       "name": "PrcbPad21",
+       "from": 5837,
+       "to": 5845
+      },
+      {
+       "name": "PrcbPad22",
+       "from": 5944,
+       "to": 5968
+      },
+      {
+       "name": "StartCyclesQpc",
+       "from": 5912,
+       "to": 5920
+      }
+     ],
+     "members_resized": [
+      {
+       "name": "PowerState",
+       "from": 584,
+       "to": 592
+      },
+      {
+       "name": "PrcbPad22",
+       "from": 32,
+       "to": 16
+      }
+     ],
+     "members_rebitted": [],
+     "members_retyped": [
+      {
+       "name": "PrcbPad22",
+       "from": "unsigned __int64[4]",
+       "to": "unsigned __int64[2]"
+      }
+     ],
+     "members_renamed": []
+    },
+    {
+     "type": "_LOADER_PARAMETER_EXTENSION",
+     "size_from": 4392,
+     "size_to": 4392,
+     "members_added": [
+      "ApxPolicyEnabled",
+      "ApxRecoveryEnabled"
+     ],
+     "members_removed": [],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [
+      {
+       "name": "Unused2",
+       "from": "4:4",
+       "to": "6:2"
+      }
+     ],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_OB_HANDLE_REVOCATION_BLOCK",
+     "size_from": 32,
+     "size_to": 48,
+     "members_added": [
+      "ReferenceCount",
+      "Revoked"
+     ],
+     "members_removed": [],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_POP_HIBER_CONTEXT",
+     "size_from": 496,
+     "size_to": 496,
+     "members_added": [],
+     "members_removed": [
+      "Feature_Servicing_ARM64_LLVMHibernate_Enabled"
+     ],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_POP_IRP_DATA",
+     "size_from": 312,
+     "size_to": 312,
+     "members_added": [],
+     "members_removed": [],
+     "members_moved": [],
+     "members_resized": [
+      {
+       "name": "System",
+       "from": 16,
+       "to": 8
+      }
+     ],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_PROCESSOR_POWER_STATE",
+     "size_from": 584,
+     "size_to": 592,
+     "members_added": [
+      "Reserved2"
+     ],
+     "members_removed": [],
+     "members_moved": [
+      {
+       "name": "ActiveTime",
+       "from": 456,
+       "to": 464
+      },
+      {
+       "name": "ArchitecturalEfficiencyClass",
+       "from": 440,
+       "to": 448
+      },
+      {
+       "name": "ClassConcurrency",
+       "from": 432,
+       "to": 440
+      },
+      {
+       "name": "Concurrency",
+       "from": 424,
+       "to": 432
+      },
+      {
+       "name": "ContainmentGroupType",
+       "from": 536,
+       "to": 544
+      },
+      {
+       "name": "ContainmentZoneMask",
+       "from": 552,
+       "to": 560
+      },
+      {
+       "name": "EeCyclesWorkloadClassList",
+       "from": 520,
+       "to": 528
+      },
+      {
+       "name": "EfficiencySchedulingClass",
+       "from": 442,
+       "to": 450
+      },
+      {
+       "name": "EnergyConsumed",
+       "from": 448,
+       "to": 456
+      },
+      {
+       "name": "FrequencyBucketThresholds",
+       "from": 556,
+       "to": 564
+      },
+      {
+       "name": "FxDevice",
+       "from": 472,
+       "to": 480
+      },
+      {
+       "name": "HwFeedbackClassList",
+       "from": 512,
+       "to": 520
+      },
+      {
+       "name": "HwFeedbackParkHint",
+       "from": 508,
+       "to": 516
+      },
+      {
+       "name": "HwFeedbackTableIndex",
+       "from": 510,
+       "to": 518
+      },
+      {
+       "name": "HwFeedbackTableOffset",
+       "from": 506,
+       "to": 514
+      },
+      {
+       "name": "HwParkingTable",
+       "from": 544,
+       "to": 552
+      },
+      {
+       "name": "HwParkingTableOffset",
+       "from": 538,
+       "to": 546
+      },
+      {
+       "name": "IdleLog",
+       "from": 568,
+       "to": 576
+      },
+      {
+       "name": "IdleLogCounter",
+       "from": 576,
+       "to": 584
+      },
+      {
+       "name": "LastQosTransitionTime",
+       "from": 480,
+       "to": 488
+      },
+      {
+       "name": "LongPriorQosPeriod",
+       "from": 446,
+       "to": 454
+      },
+      {
+       "name": "Parked",
+       "from": 444,
+       "to": 452
+      },
+      {
+       "name": "PerfCyclesWorkloadClassList",
+       "from": 528,
+       "to": 536
+      },
+      {
+       "name": "PerformanceSchedulingClass",
+       "from": 441,
+       "to": 449
+      },
+      {
+       "name": "QosEquivalencyMask",
+       "from": 504,
+       "to": 512
+      },
+      {
+       "name": "QosTransitionHysteresis",
+       "from": 488,
+       "to": 496
+      },
+      {
+       "name": "RequestedQosClass",
+       "from": 496,
+       "to": 504
+      },
+      {
+       "name": "Reserved",
+       "from": 443,
+       "to": 451
+      },
+      {
+       "name": "Reserved1",
+       "from": 509,
+       "to": 517
+      },
+      {
+       "name": "ResolvedQosClass",
+       "from": 500,
+       "to": 508
+      },
+      {
+       "name": "SnapTimeLast",
+       "from": 448,
+       "to": 456
+      },
+      {
+       "name": "SoftParked",
+       "from": 445,
+       "to": 453
+      },
+      {
+       "name": "TotalTime",
+       "from": 464,
+       "to": 472
+      }
+     ],
+     "members_resized": [
+      {
+       "name": "CheckContext",
+       "from": 72,
+       "to": 80
+      }
+     ],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_PROC_PERF_CHECK_CONTEXT",
+     "size_from": 72,
+     "size_to": 80,
+     "members_added": [
+      "UtilityCapabilityScale"
+     ],
+     "members_removed": [],
+     "members_moved": [
+      {
+       "name": "NtProcessor",
+       "from": 68,
+       "to": 72
+      },
+      {
+       "name": "RelativePerformance",
+       "from": 64,
+       "to": 68
+      }
+     ],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_RTL_FEATURE_DESCRIPTOR_LAYOUT",
+     "status": "added",
+     "size_from": null,
+     "size_to": 16
+    },
+    {
+     "type": "_RTL_FEATURE_USAGE_CONTEXT",
+     "size_from": 32,
+     "size_to": 48,
+     "members_added": [
+      "DescriptorLayout"
+     ],
+     "members_removed": [],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_RTL_HP_PG_CONFIG",
+     "size_from": 1,
+     "size_to": 1,
+     "members_added": [
+      "Spare"
+     ],
+     "members_removed": [],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_SEGMENT_HEAP",
+     "size_from": 2624,
+     "size_to": 2688,
+     "members_added": [],
+     "members_removed": [],
+     "members_moved": [
+      {
+       "name": "LfhContext",
+       "from": 896,
+       "to": 960
+      },
+      {
+       "name": "PgContext",
+       "from": 808,
+       "to": 800
+      }
+     ],
+     "members_resized": [
+      {
+       "name": "PgContext",
+       "from": 88,
+       "to": 144
+      },
+      {
+       "name": "VsContext",
+       "from": 104,
+       "to": 96
+      }
+     ],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_SEP_AGENT_ID_DESCRIPTOR",
+     "status": "added",
+     "size_from": null,
+     "size_to": 32
+    },
+    {
+     "type": "_SEP_ANTITAMPER_ENTRY",
+     "size_from": 64,
+     "size_to": 64,
+     "members_added": [],
+     "members_removed": [],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": [
+      {
+       "from": "ObjectTypePolicies",
+       "to": "ObjectTypeMacls",
+       "offset": 56,
+       "size": 8
+      }
+     ]
+    },
+    {
+     "type": "_SEP_LOGON_SESSION_REFERENCES",
+     "size_from": 200,
+     "size_to": 224,
+     "members_added": [
+      "RevocationBlockPtr"
+     ],
+     "members_removed": [],
+     "members_moved": [
+      {
+       "name": "ServerSilo",
+       "from": 168,
+       "to": 192
+      },
+      {
+       "name": "SiblingAuthId",
+       "from": 176,
+       "to": 200
+      },
+      {
+       "name": "TokenList",
+       "from": 184,
+       "to": 208
+      }
+     ],
+     "members_resized": [
+      {
+       "name": "RevocationBlock",
+       "from": 32,
+       "to": 48
+      }
+     ],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_SEP_OBJECT_ANTITAMPER_ENTRY",
+     "status": "removed",
+     "size_from": 32,
+     "size_to": null
+    },
+    {
+     "type": "_SEP_OBJECT_ANTITAMPER_SID",
+     "status": "removed",
+     "size_from": 16,
+     "size_to": null
+    },
+    {
+     "type": "_SEP_OBJECT_TYPE_ANTITAMPER_MACL",
+     "status": "added",
+     "size_from": null,
+     "size_to": 272
+    },
+    {
+     "type": "_SEP_OBJECT_TYPE_ANTITAMPER_POLICIES",
+     "status": "removed",
+     "size_from": 272,
+     "size_to": null
+    },
+    {
+     "type": "_SEP_OBJECT_TYPE_ANTITAMPER_POLICY",
+     "status": "removed",
+     "size_from": 16,
+     "size_to": null
+    },
+    {
+     "type": "_TOKEN",
+     "size_from": 1480,
+     "size_to": 1488,
+     "members_added": [
+      "AgentIdDescriptor",
+      "AgentIdInitializationComplete"
+     ],
+     "members_removed": [],
+     "members_moved": [
+      {
+       "name": "AntiTamperEntry",
+       "from": 1464,
+       "to": 1472
+      },
+      {
+       "name": "AntiTamperSidHash",
+       "from": 1192,
+       "to": 1200
+      },
+      {
+       "name": "VariablePart",
+       "from": 1472,
+       "to": 1480
+      }
+     ],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    }
+   ],
+   "enums_changed": [
+    {
+     "enum": "EmptyCVariant_FeatureStaging_Feature_MSRC139537",
+     "status": "added"
+    },
+    {
+     "enum": "EmptyCVariant_FeatureStaging_NTOS",
+     "status": "removed"
+    },
+    {
+     "enum": "_RTL_CONTEXT_OPERATION_FLAGS",
+     "size_from": 4,
+     "size_to": 4,
+     "constants_added": [
+      "RTL_CONTEXT_OPERATION_DEFAULT"
+     ],
+     "constants_removed": [],
+     "constants_renumbered": []
+    },
+    {
+     "enum": "_SE_ANTITAMPER_ENUM_SID",
+     "status": "removed"
+    },
+    {
+     "enum": "_SYSTEM_INFORMATION_CLASS",
+     "size_from": 4,
+     "size_to": 4,
+     "constants_added": [
+      "SystemCanonicalizeSystemDlls",
+      "SystemZombieProcessInformation"
+     ],
+     "constants_removed": [],
+     "constants_renumbered": [
+      {
+       "name": "MaxSystemInfoClass",
+       "from": 259,
+       "to": 261
+      }
+     ]
+    },
+    {
+     "enum": "_VRF_RULE_CLASS_ID",
+     "size_from": 4,
+     "size_to": 4,
+     "constants_added": [
+      "DifPluginMemTracking"
+     ],
+     "constants_removed": [
+      "ReservedForDVRF57"
+     ],
+     "constants_renumbered": []
+    }
+   ]
+  },
+  {
+   "channel": "11-26H1",
    "machine": "amd64",
    "from_version": null,
    "to_version": null,
@@ -1321,6 +2339,407 @@
     }
    ],
    "enums_changed": []
+  },
+  {
+   "channel": "11-24H2",
+   "machine": "arm64",
+   "from_version": "10.0.26100.9974",
+   "to_version": null,
+   "from_key": "C88DB4308AC30EFB39144EB14B6C63301",
+   "to_key": "E5729E5020A76B00FDE28481B50D06551",
+   "from_kb": [
+    "KB5132061"
+   ],
+   "kb": [
+    "KB5135566"
+   ],
+   "date": "2026-12-08",
+   "layout_from": "v2:sha256:ad6a060793f75c99e3bbf68577afefd850ce4e8e3223ea1d8ce499e0f6e71ca1",
+   "layout_to": "v2:sha256:8b9a8eeb96377ced81aba843884f495e1505b66bb3ccc8d4da66578f24f69d8c",
+   "types_changed": [
+    {
+     "type": "PO_MEMORY_IMAGE",
+     "size_from": 1264,
+     "size_to": 1264,
+     "members_added": [
+      "Feature_PlutonAmdDynamicUpgrade_Enabled",
+      "Feature_PlutonDynamicUpgradeStxTpmEnabledFix_Enabled",
+      "Feature_PlutonMdsMeasurement_Enabled",
+      "Feature_PlutonQcDynamicUpgradeFailureTelemetry_Enabled",
+      "Feature_PlutonQualcommDynamicUpgrade_Enabled"
+     ],
+     "members_removed": [
+      "Feature_PlutonDynamicUpgrade_Enabled",
+      "Feature_StxTpmFix_Enabled"
+     ],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [
+      {
+       "name": "DevControlInitialized",
+       "from": "12:1",
+       "to": "11:1"
+      },
+      {
+       "name": "Feature_PlutonNVDynamicUpgrade_Enabled",
+       "from": "13:1",
+       "to": "12:1"
+      },
+      {
+       "name": "Feature_PlutonNvidiaDriver_Enabled",
+       "from": "15:1",
+       "to": "16:1"
+      },
+      {
+       "name": "Feature_PlutonNvidiaN1c_Enabled",
+       "from": "14:1",
+       "to": "15:1"
+      },
+      {
+       "name": "Reserved",
+       "from": "19:13",
+       "to": "22:10"
+      }
+     ],
+     "members_retyped": [],
+     "members_renamed": [
+      {
+       "from": "Feature_PlutonMDS_Enabled",
+       "to": "Feature_PlutonIntelDynamicUpgrade_Enabled",
+       "offset": 1148,
+       "size": 4
+      },
+      {
+       "from": "Feature_IntelDynamicUpgrade_Enabled",
+       "to": "Feature_PlutonKSP_Enabled",
+       "offset": 1148,
+       "size": 4
+      }
+     ]
+    },
+    {
+     "type": "_EXT_IOMMU_FUNCTION_TABLE_EXTENDED",
+     "size_from": 184,
+     "size_to": 176,
+     "members_added": [],
+     "members_removed": [
+      "SetDeviceSvmCapabilitiesLegacy"
+     ],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_KPRCB",
+     "size_from": 40960,
+     "size_to": 40960,
+     "members_added": [],
+     "members_removed": [],
+     "members_moved": [
+      {
+       "name": "CompactionMaskInit",
+       "from": 5856,
+       "to": 5872
+      },
+      {
+       "name": "ComplexId",
+       "from": 6204,
+       "to": 6220
+      },
+      {
+       "name": "CoreId",
+       "from": 6188,
+       "to": 6204
+      },
+      {
+       "name": "CurrentDpcRoutine",
+       "from": 5704,
+       "to": 5720
+      },
+      {
+       "name": "CurrentDpcRuntimeHistoryCached",
+       "from": 5712,
+       "to": 5728
+      },
+      {
+       "name": "CurrentDpcStartTime",
+       "from": 5720,
+       "to": 5736
+      },
+      {
+       "name": "CycleAccumulationInitialized",
+       "from": 5756,
+       "to": 5772
+      },
+      {
+       "name": "CycleTimeQpc",
+       "from": 5840,
+       "to": 5856
+      },
+      {
+       "name": "DeviceInterrupts",
+       "from": 5736,
+       "to": 5752
+      },
+      {
+       "name": "DieId",
+       "from": 6196,
+       "to": 6212
+      },
+      {
+       "name": "DpcDelegateThread",
+       "from": 5728,
+       "to": 5744
+      },
+      {
+       "name": "DpcRuntimeHistoryHashTable",
+       "from": 5688,
+       "to": 5704
+      },
+      {
+       "name": "DpcRuntimeHistoryHashTableCleanupDpc",
+       "from": 5696,
+       "to": 5712
+      },
+      {
+       "name": "DpcWatchdogDpc",
+       "from": 5768,
+       "to": 5784
+      },
+      {
+       "name": "ForceIdleDpc",
+       "from": 5624,
+       "to": 5640
+      },
+      {
+       "name": "InterruptObjectPool",
+       "from": 5904,
+       "to": 5920
+      },
+      {
+       "name": "IsrDpcStats",
+       "from": 5744,
+       "to": 5760
+      },
+      {
+       "name": "KeAlignmentFixupCount",
+       "from": 5752,
+       "to": 5768
+      },
+      {
+       "name": "MmSpinLockOrdering",
+       "from": 5760,
+       "to": 5776
+      },
+      {
+       "name": "ModuleId",
+       "from": 6192,
+       "to": 6208
+      },
+      {
+       "name": "NumberOfSecureFaults",
+       "from": 5848,
+       "to": 5864
+      },
+      {
+       "name": "PackageId",
+       "from": 6200,
+       "to": 6216
+      },
+      {
+       "name": "PackageProcessorSet",
+       "from": 5920,
+       "to": 5936
+      },
+      {
+       "name": "PrcbPad21",
+       "from": 5757,
+       "to": 5773
+      },
+      {
+       "name": "PrcbPad22",
+       "from": 5864,
+       "to": 5880
+      },
+      {
+       "name": "PrcbPad25",
+       "from": 6208,
+       "to": 6224
+      },
+      {
+       "name": "ProcessorId",
+       "from": 6184,
+       "to": 6200
+      },
+      {
+       "name": "StartCyclesQpc",
+       "from": 5832,
+       "to": 5848
+      },
+      {
+       "name": "TopologyId",
+       "from": 6184,
+       "to": 6200
+      }
+     ],
+     "members_resized": [
+      {
+       "name": "PowerState",
+       "from": 504,
+       "to": 520
+      }
+     ],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_POP_HIBER_CONTEXT",
+     "size_from": 496,
+     "size_to": 496,
+     "members_added": [],
+     "members_removed": [
+      "Feature_Servicing_ARM64_LLVMHibernate_Enabled"
+     ],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_PROCESSOR_POWER_STATE",
+     "size_from": 504,
+     "size_to": 520,
+     "members_added": [
+      "LastQosAction",
+      "ShortThreadGuardActive",
+      "ShortThreadGuardStartTime",
+      "UpgradeGuardPad"
+     ],
+     "members_removed": [],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_REGISTERED_IOMMU",
+     "size_from": 592,
+     "size_to": 584,
+     "members_added": [],
+     "members_removed": [],
+     "members_moved": [
+      {
+       "name": "Capabilities",
+       "from": 520,
+       "to": 512
+      },
+      {
+       "name": "DomainIdBitmap",
+       "from": 504,
+       "to": 496
+      },
+      {
+       "name": "DomainIdBitmapLock",
+       "from": 496,
+       "to": 488
+      },
+      {
+       "name": "Flags",
+       "from": 440,
+       "to": 432
+      },
+      {
+       "name": "Identifier",
+       "from": 564,
+       "to": 556
+      },
+      {
+       "name": "KnownType",
+       "from": 524,
+       "to": 516
+      },
+      {
+       "name": "MaximumAsids",
+       "from": 560,
+       "to": 552
+      },
+      {
+       "name": "MaximumDomainIds",
+       "from": 488,
+       "to": 480
+      },
+      {
+       "name": "MsiAddress",
+       "from": 544,
+       "to": 536
+      },
+      {
+       "name": "MsiData",
+       "from": 552,
+       "to": 544
+      },
+      {
+       "name": "PageHandling",
+       "from": 448,
+       "to": 440
+      },
+      {
+       "name": "PciBus",
+       "from": 532,
+       "to": 524
+      },
+      {
+       "name": "PciSegment",
+       "from": 528,
+       "to": 520
+      },
+      {
+       "name": "PciSlot",
+       "from": 536,
+       "to": 528
+      },
+      {
+       "name": "ReservedDevices",
+       "from": 584,
+       "to": 576
+      },
+      {
+       "name": "ResourceId",
+       "from": 568,
+       "to": 560
+      }
+     ],
+     "members_resized": [
+      {
+       "name": "FunctionTableExtended",
+       "from": 184,
+       "to": 176
+      }
+     ],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    }
+   ],
+   "enums_changed": [
+    {
+     "enum": "_VRF_RULE_CLASS_ID",
+     "size_from": 4,
+     "size_to": 4,
+     "constants_added": [
+      "DifPluginMemTracking"
+     ],
+     "constants_removed": [
+      "ReservedForDVRF57"
+     ],
+     "constants_renumbered": []
+    }
+   ]
   },
   {
    "channel": "11-24H2",

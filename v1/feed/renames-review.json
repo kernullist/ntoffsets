@@ -62,7 +62,7 @@
     "bit_position": 0,
     "bit_count": 0,
     "kind": "repurposed",
-    "observations": 6
+    "observations": 7
    },
    {
     "type": "_ETHREAD",
@@ -95,7 +95,7 @@
     "bit_position": 0,
     "bit_count": 0,
     "kind": "repurposed",
-    "observations": 1
+    "observations": 2
    },
    {
     "type": "_HV_X64_HYPERVISOR_FEATURES",
