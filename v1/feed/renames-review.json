@@ -6,7 +6,7 @@
   "candidates": []
  },
  "not_a_rename": {
-  "count": 31,
+  "count": 32,
   "note": "one side is reserved or padding, so the meaning changed rather than the label; an alias here would mislead",
   "candidates": [
    {
@@ -305,6 +305,17 @@
     "bit_count": 0,
     "kind": "padding_shuffle",
     "observations": 1
+   },
+   {
+    "type": "_MMPAGE_FILE_EXPANSION_FLAGS",
+    "from": "Spare3",
+    "to": "ExtendToMaximum",
+    "offset": 3,
+    "size": 1,
+    "bit_position": 7,
+    "bit_count": 1,
+    "kind": "repurposed",
+    "observations": 2
    },
    {
     "type": "_MMSUPPORT_SHARED",

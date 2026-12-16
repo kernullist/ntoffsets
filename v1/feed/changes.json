@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-15T02:00:31Z",
+ "generated": "2026-12-16T02:29:40Z",
  "sequences": [
   {
    "channel": "11-21H2",
@@ -525,27 +525,27 @@
   {
    "channel": "builds/26100",
    "machine": "amd64",
-   "builds": 79,
-   "transitions": 78,
-   "layout_changes": 41,
+   "builds": 80,
+   "transitions": 79,
+   "layout_changes": 42,
    "from_version": "10.0.26100.1",
-   "to_version": "10.0.26100.10147",
+   "to_version": "10.0.26100.10270",
    "from_date": null,
    "to_date": null,
-   "latest_layout": "v2:sha256:162976a9b5424eb7d298820e041877ae526214a124081e6bfd7af0b964a87504",
+   "latest_layout": "v2:sha256:16b90712a81ed3febd88ab830d8aaa8705fc45221ef0688d6125445ead5888a7",
    "known_missing_in_channel": 0
   },
   {
    "channel": "builds/26100",
    "machine": "arm64",
-   "builds": 26,
-   "transitions": 25,
-   "layout_changes": 20,
+   "builds": 27,
+   "transitions": 26,
+   "layout_changes": 21,
    "from_version": "10.0.26100.1",
-   "to_version": "10.0.26100.10147",
+   "to_version": "10.0.26100.10270",
    "from_date": null,
    "to_date": null,
-   "latest_layout": "v2:sha256:4c0c3e1b9839a8800b7db16c0f4eba691cfc196875453aaeeb683f50400ff3dd",
+   "latest_layout": "v2:sha256:79b12e415a589a36e590c2a1766be149e3f11ff5873e203d78368ae3f5dc5bc1",
    "known_missing_in_channel": 0
   },
   {
@@ -1261,6 +1261,19 @@
    "from_date": null,
    "to_date": null,
    "latest_layout": "v2:sha256:401996d9901120ba7696fcaba9f12b2f05afe0ca10cd6e6aea814a6c3c323736",
+   "known_missing_in_channel": 0
+  },
+  {
+   "channel": "builds/29728",
+   "machine": "arm64",
+   "builds": 1,
+   "transitions": 0,
+   "layout_changes": 0,
+   "from_version": "10.0.29728.1002",
+   "to_version": "10.0.29728.1002",
+   "from_date": null,
+   "to_date": null,
+   "latest_layout": "v2:sha256:09722d14adfdbb7363af83bcc8bf6cfc2b8e8038cd3554c521dbd5485ea87770",
    "known_missing_in_channel": 0
   }
  ],
@@ -110639,6 +110652,237 @@
   },
   {
    "channel": "builds/26100",
+   "machine": "arm64",
+   "from_version": "10.0.26100.10147",
+   "to_version": "10.0.26100.10270",
+   "from_key": "B2E47ADAEACCEA19048FCD64A85B670E1",
+   "to_key": "930DD612FCDA21D0BE4AA4A736EFADD01",
+   "from_kb": [
+    "5904f74b-9130-4526-887c-d0399adb9ea7"
+   ],
+   "kb": [
+    "33e25790-ebe8-4c54-8933-8e2e75b56296"
+   ],
+   "date": null,
+   "layout_from": "v2:sha256:4c0c3e1b9839a8800b7db16c0f4eba691cfc196875453aaeeb683f50400ff3dd",
+   "layout_to": "v2:sha256:79b12e415a589a36e590c2a1766be149e3f11ff5873e203d78368ae3f5dc5bc1",
+   "types_changed": [
+    {
+     "type": "PO_MEMORY_IMAGE",
+     "size_from": 1264,
+     "size_to": 1264,
+     "members_added": [
+      "Feature_MSRC151012_Enabled",
+      "Feature_PlutonBootMeasurements_Enabled",
+      "Feature_PlutonTracingImprovements_Enabled"
+     ],
+     "members_removed": [],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [
+      {
+       "name": "Reserved",
+       "from": "24:8",
+       "to": "27:5"
+      }
+     ],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_EJOB",
+     "size_from": 1832,
+     "size_to": 1832,
+     "members_added": [],
+     "members_removed": [],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [
+      {
+       "name": "EnergyValues",
+       "from": "_PROCESS_EXTENDED_ENERGY_VALUES_V1 *",
+       "to": "_PROCESS_EXTENDED_ENERGY_VALUES_V2 *"
+      }
+     ],
+     "members_renamed": []
+    },
+    {
+     "type": "_MI_FAULT_VA_LIST",
+     "status": "added",
+     "size_from": null,
+     "size_to": 120
+    },
+    {
+     "type": "_MI_INPAGE_AUTOBOOST_LOCK",
+     "status": "added",
+     "size_from": null,
+     "size_to": 8
+    },
+    {
+     "type": "_MI_NODE_NUMBER_ONE_BASED",
+     "status": "added",
+     "size_from": null,
+     "size_to": 4
+    },
+    {
+     "type": "_MI_PARTITION",
+     "size_from": 24832,
+     "size_to": 24832,
+     "members_added": [],
+     "members_removed": [],
+     "members_moved": [
+      {
+       "name": "PageCombine",
+       "from": 17192,
+       "to": 17200
+      },
+      {
+       "name": "Zeroing",
+       "from": 17120,
+       "to": 17128
+      }
+     ],
+     "members_resized": [
+      {
+       "name": "Commit",
+       "from": 96,
+       "to": 104
+      }
+     ],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_MI_PARTITION_COMMIT",
+     "size_from": 96,
+     "size_to": 104,
+     "members_added": [
+      "MaximumCommitExtendRetryTime"
+     ],
+     "members_removed": [],
+     "members_moved": [
+      {
+       "name": "ExtremelyHighCommitThreshold",
+       "from": 56,
+       "to": 64
+      },
+      {
+       "name": "HighCommitThreshold",
+       "from": 40,
+       "to": 48
+      },
+      {
+       "name": "IdealCommitTarget",
+       "from": 64,
+       "to": 72
+      },
+      {
+       "name": "Lock",
+       "from": 72,
+       "to": 80
+      },
+      {
+       "name": "LowCommitThreshold",
+       "from": 32,
+       "to": 40
+      },
+      {
+       "name": "MaximumCommitThreshold",
+       "from": 48,
+       "to": 56
+      },
+      {
+       "name": "OverCommit",
+       "from": 88,
+       "to": 96
+      },
+      {
+       "name": "SystemCommitReserve",
+       "from": 80,
+       "to": 88
+      }
+     ],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_MMPAGE_FILE_EXPANSION_FLAGS",
+     "size_from": 4,
+     "size_to": 4,
+     "members_added": [],
+     "members_removed": [],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": [
+      {
+       "from": "Spare3",
+       "to": "ExtendToMaximum",
+       "offset": 3,
+       "size": 1
+      }
+     ]
+    },
+    {
+     "type": "_MM_PREFETCH_FLAGS_INTERNAL",
+     "status": "added",
+     "size_from": null,
+     "size_to": 4
+    },
+    {
+     "type": "_MM_VIRTUAL_FAULT_PAGE_INFO",
+     "status": "added",
+     "size_from": null,
+     "size_to": 8
+    },
+    {
+     "type": "_PREFETCH_VIRTUAL_ADDRESS_ENTRY",
+     "status": "added",
+     "size_from": null,
+     "size_to": 16
+    },
+    {
+     "type": "_PROCESS_EXECUTION_TRANSITION",
+     "size_from": 1,
+     "size_to": 1,
+     "members_added": [
+      "AbandonSwap"
+     ],
+     "members_removed": [],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [
+      {
+       "name": "Reserved",
+       "from": "1:7",
+       "to": "2:6"
+      }
+     ],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_PROCESS_EXTENDED_ENERGY_VALUES_V1",
+     "status": "removed",
+     "size_from": 440,
+     "size_to": null
+    },
+    {
+     "type": "_PROCESS_EXTENDED_ENERGY_VALUES_V2",
+     "status": "added",
+     "size_from": null,
+     "size_to": 456
+    }
+   ],
+   "enums_changed": []
+  },
+  {
+   "channel": "builds/26100",
    "machine": "amd64",
    "from_version": "10.0.26100.1742",
    "to_version": "10.0.26100.7618",
@@ -119199,6 +119443,237 @@
      ]
     }
    ]
+  },
+  {
+   "channel": "builds/26100",
+   "machine": "amd64",
+   "from_version": "10.0.26100.10147",
+   "to_version": "10.0.26100.10270",
+   "from_key": "907AAAD0ED3E9BFFF18806F4F48EC8581",
+   "to_key": "041BFFB452FAEAF08C47DD3EDC58E41A1",
+   "from_kb": [
+    "12b40fc3-4def-42c4-8bab-dc8a213a16e6"
+   ],
+   "kb": [
+    "1c84fb64-e6c3-4c4e-81c9-9ee4e3790eb3"
+   ],
+   "date": null,
+   "layout_from": "v2:sha256:162976a9b5424eb7d298820e041877ae526214a124081e6bfd7af0b964a87504",
+   "layout_to": "v2:sha256:16b90712a81ed3febd88ab830d8aaa8705fc45221ef0688d6125445ead5888a7",
+   "types_changed": [
+    {
+     "type": "PO_MEMORY_IMAGE",
+     "size_from": 1264,
+     "size_to": 1264,
+     "members_added": [
+      "Feature_MSRC151012_Enabled",
+      "Feature_PlutonBootMeasurements_Enabled",
+      "Feature_PlutonTracingImprovements_Enabled"
+     ],
+     "members_removed": [],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [
+      {
+       "name": "Reserved",
+       "from": "24:8",
+       "to": "27:5"
+      }
+     ],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_EJOB",
+     "size_from": 1832,
+     "size_to": 1832,
+     "members_added": [],
+     "members_removed": [],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [
+      {
+       "name": "EnergyValues",
+       "from": "_PROCESS_EXTENDED_ENERGY_VALUES_V1 *",
+       "to": "_PROCESS_EXTENDED_ENERGY_VALUES_V2 *"
+      }
+     ],
+     "members_renamed": []
+    },
+    {
+     "type": "_MI_FAULT_VA_LIST",
+     "status": "added",
+     "size_from": null,
+     "size_to": 120
+    },
+    {
+     "type": "_MI_INPAGE_AUTOBOOST_LOCK",
+     "status": "added",
+     "size_from": null,
+     "size_to": 8
+    },
+    {
+     "type": "_MI_NODE_NUMBER_ONE_BASED",
+     "status": "added",
+     "size_from": null,
+     "size_to": 4
+    },
+    {
+     "type": "_MI_PARTITION",
+     "size_from": 23872,
+     "size_to": 23872,
+     "members_added": [],
+     "members_removed": [],
+     "members_moved": [
+      {
+       "name": "PageCombine",
+       "from": 17000,
+       "to": 17008
+      },
+      {
+       "name": "Zeroing",
+       "from": 16928,
+       "to": 16936
+      }
+     ],
+     "members_resized": [
+      {
+       "name": "Commit",
+       "from": 96,
+       "to": 104
+      }
+     ],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_MI_PARTITION_COMMIT",
+     "size_from": 96,
+     "size_to": 104,
+     "members_added": [
+      "MaximumCommitExtendRetryTime"
+     ],
+     "members_removed": [],
+     "members_moved": [
+      {
+       "name": "ExtremelyHighCommitThreshold",
+       "from": 56,
+       "to": 64
+      },
+      {
+       "name": "HighCommitThreshold",
+       "from": 40,
+       "to": 48
+      },
+      {
+       "name": "IdealCommitTarget",
+       "from": 64,
+       "to": 72
+      },
+      {
+       "name": "Lock",
+       "from": 72,
+       "to": 80
+      },
+      {
+       "name": "LowCommitThreshold",
+       "from": 32,
+       "to": 40
+      },
+      {
+       "name": "MaximumCommitThreshold",
+       "from": 48,
+       "to": 56
+      },
+      {
+       "name": "OverCommit",
+       "from": 88,
+       "to": 96
+      },
+      {
+       "name": "SystemCommitReserve",
+       "from": 80,
+       "to": 88
+      }
+     ],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_MMPAGE_FILE_EXPANSION_FLAGS",
+     "size_from": 4,
+     "size_to": 4,
+     "members_added": [],
+     "members_removed": [],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [],
+     "members_retyped": [],
+     "members_renamed": [
+      {
+       "from": "Spare3",
+       "to": "ExtendToMaximum",
+       "offset": 3,
+       "size": 1
+      }
+     ]
+    },
+    {
+     "type": "_MM_PREFETCH_FLAGS_INTERNAL",
+     "status": "added",
+     "size_from": null,
+     "size_to": 4
+    },
+    {
+     "type": "_MM_VIRTUAL_FAULT_PAGE_INFO",
+     "status": "added",
+     "size_from": null,
+     "size_to": 8
+    },
+    {
+     "type": "_PREFETCH_VIRTUAL_ADDRESS_ENTRY",
+     "status": "added",
+     "size_from": null,
+     "size_to": 16
+    },
+    {
+     "type": "_PROCESS_EXECUTION_TRANSITION",
+     "size_from": 1,
+     "size_to": 1,
+     "members_added": [
+      "AbandonSwap"
+     ],
+     "members_removed": [],
+     "members_moved": [],
+     "members_resized": [],
+     "members_rebitted": [
+      {
+       "name": "Reserved",
+       "from": "1:7",
+       "to": "2:6"
+      }
+     ],
+     "members_retyped": [],
+     "members_renamed": []
+    },
+    {
+     "type": "_PROCESS_EXTENDED_ENERGY_VALUES_V1",
+     "status": "removed",
+     "size_from": 440,
+     "size_to": null
+    },
+    {
+     "type": "_PROCESS_EXTENDED_ENERGY_VALUES_V2",
+     "status": "added",
+     "size_from": null,
+     "size_to": 456
+    }
+   ],
+   "enums_changed": []
   },
   {
    "channel": "builds/19041",
