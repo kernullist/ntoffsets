@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-17T13:19:09Z",
+ "generated": "2026-12-18T12:57:31Z",
  "sequences": [
   {
    "channel": "11-21H2",
@@ -525,11 +525,11 @@
   {
    "channel": "builds/26100",
    "machine": "amd64",
-   "builds": 80,
-   "transitions": 79,
+   "builds": 81,
+   "transitions": 80,
    "layout_changes": 42,
    "from_version": "10.0.26100.1",
-   "to_version": "10.0.26100.10270",
+   "to_version": "10.0.26100.10280",
    "from_date": null,
    "to_date": null,
    "latest_layout": "v2:sha256:16b90712a81ed3febd88ab830d8aaa8705fc45221ef0688d6125445ead5888a7",
